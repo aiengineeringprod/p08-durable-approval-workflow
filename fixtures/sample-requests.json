@@ -1,0 +1,41 @@
+{
+  "description": "Sample request bodies for curl or the API Explorer. Fixture mode only. Replace the tenant and caller IDs with the ones in your .env key mapping (learning-lab / requester-1).",
+  "requests": {
+    "auto_execute": {
+      "tenant_id": "learning-lab",
+      "caller_id": "requester-1",
+      "purpose": "Refund a duplicate card charge",
+      "action_type": "issue_refund",
+      "subject_ref": "acct-1042",
+      "amount_cents": 1250,
+      "currency": "USD",
+      "reason": "Customer was charged twice for invoice 778.",
+      "deadline_seconds": 10,
+      "simulation": "none"
+    },
+    "needs_approval": {
+      "tenant_id": "learning-lab",
+      "caller_id": "requester-1",
+      "purpose": "Refund a billing error on a annual plan",
+      "action_type": "issue_refund",
+      "subject_ref": "acct-2210",
+      "amount_cents": 20000,
+      "currency": "USD",
+      "reason": "Plan was billed twice after a failed migration.",
+      "deadline_seconds": 10,
+      "simulation": "none"
+    },
+    "denied_by_ceiling": {
+      "tenant_id": "learning-lab",
+      "caller_id": "requester-1",
+      "purpose": "Refund a large enterprise credit",
+      "action_type": "issue_refund",
+      "subject_ref": "acct-9001",
+      "amount_cents": 60000,
+      "currency": "USD",
+      "reason": "Contract credit under review by finance.",
+      "deadline_seconds": 10,
+      "simulation": "none"
+    }
+  }
+}
