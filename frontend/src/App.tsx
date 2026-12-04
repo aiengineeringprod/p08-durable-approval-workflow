@@ -8,6 +8,7 @@ import type { LucideIcon } from "lucide-react";
 import Flow from "./Flow";
 import Knowledge from "./Knowledge";
 import Quiz from "./Quiz";
+import BookLink from "./BookLink";
 import {
   canCancel, canDecide, describeOutcome, formatMoney, formatStatus, isTerminal, routeFor, validateRequest,
 } from "./logic";
@@ -15,7 +16,7 @@ import type {
   ApiOperation, Checkpoint, Currency, EventView, LedgerEntry, RequestView, Role, Session, Simulation,
 } from "./types";
 
-const KNOWLEDGE_PAGES = ["About this Project", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
+const KNOWLEDGE_PAGES = ["About this Project", "From the Book", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
 const message = (failure: unknown, fallback: string) => (failure instanceof Error ? failure.message : fallback);
 const ACTIVE = ["running", "pending_approval"];
 
@@ -334,6 +335,7 @@ export default function App() {
         </section>}
 
         {KNOWLEDGE_PAGES.includes(page) && page !== "API Explorer" && <Knowledge page={page} module={module} setModule={setModule} source={source} />}
+        {page === "From the Book" && <BookLink />}
         {page === "Check My Understanding" && <Quiz />}
         <footer><span>P08 / Durable Approval Workflow</span><span>Learning project. Fixture planner by default. No production certification.</span></footer>
       </main>
