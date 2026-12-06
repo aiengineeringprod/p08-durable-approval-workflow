@@ -1,5 +1,29 @@
 # Verification report: P08 durable approval workflow
 
+## Current isolated fixture Compose release
+
+The 2026-12-06 working-tree campaign passed **111 backend, 14 frontend and 1
+browser test**, with zero skipped tests. Images, readiness, 15-path OpenAPI,
+Swagger and owned-stack cleanup passed. The browser exercised automatic execution,
+durable approval/resume, denial, audit, learning pages and all seven answers in
+each of four quiz tracks. Eleven current README-linked captures are persisted.
+
+The menu/icon crash is fixed with one typed label/icon configuration and a
+component regression test. CI exports learning-lab requester/approver/auditor keys
+from temporary example-based credentials, without reading the real `.env`.
+
+[Final report and sibling redacted logs](../../../quality/ci-checks/p08-browser-release/results.json).
+Source SHA-256: `80d6d104f8e9a93ca4b5a4ee7327aaca61bbbd6ed2be2a2402fe6bffadd2fcfa`.
+Owned namespace: `ci-p08-73e19d89a4b6`. Earlier failed-attempt evidence is retained
+in that campaign directory.
+Repeat using the README's portable Compose CI command.
+Existing databases/volumes were not changed. Live Azure, hosted CI, clean-checkout
+reproduction, collector query, load measurement and independent acceptance remain open.
+
+## Historical native verification
+
+The remaining sections describe the original native run, not this campaign.
+
 Status date: 2026-12-03. This file lists what was run, what passed, and what was not run.
 
 ## Environment and what was run

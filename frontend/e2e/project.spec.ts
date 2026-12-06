@@ -88,6 +88,13 @@ test("pauses a refund for approval, resumes it after a decision, and documents t
   for (const track of ["About this Project", "Approvals & Interrupts", "Durability & Recovery", "Policy, Safety & Audit"]) {
     await page.locator(".tabs").getByRole("button", { name: track, exact: true }).click();
     await expect(page.locator(".question")).toHaveCount(7);
+    const grade = page.getByRole("button", { name: "Check all 7 answers" });
+    await expect(grade).toBeDisabled();
+    for (let index = 0; index < 7; index += 1) {
+      await page.locator("article.question").nth(index).getByRole("button").first().click();
+    }
+    await grade.click();
+    await expect(page.getByRole("status")).toContainText("/ 7 correct");
   }
   await page.locator(".tabs").getByRole("button", { name: "About this Project", exact: true }).click();
   await page.screenshot({ path: join(screenshotDirectory, "understanding.png"), fullPage: true });
